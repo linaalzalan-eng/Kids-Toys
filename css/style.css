@@ -1,0 +1,311 @@
+/* ==========================================
+   1. المتغيرات والتهيِئة العامة (لمسة إبداع)
+   ========================================== */
+:root {
+    --primary-color: #ff6b6b;    /* وردي مرجاني للأزرار والرموز */
+    --secondary-color: #4ecdc4;  /* تركواز مبهج للأزرار الثانوية */
+    --accent-color: #ffeaa7;     /* أصفر ذهبي ناعم للبانر */
+    --dark-color: #2d3436;       /* لون النصوص الداكنة */
+    --light-color: #f7f9fa;      /* لون خلفية الموقع */
+    --transition-speed: 0.3s;    /* سرعة التأثيرات الحركية */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--light-color);
+    color: var(--dark-color);
+    direction: rtl; /* دعم اللغة العربية */
+}
+
+/* ==========================================
+   2. الهيدر وقائمة التنقل (استخدام Flexbox - الشرط 3)
+   ========================================== */
+header {
+    background-color: #ffffff;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    padding: 15px 5%;
+    
+    /* تفعيل الـ Flexbox */
+    display: flex;
+    justify-content: space-between; /* الشعار في طرف والقائمة في الطرف الآخر */
+    align-items: center;
+    
+    position: sticky; /* يبقى ثابت في الأعلى عند التمرير */
+    top: 0;
+    z-index: 1000;
+}
+
+.logo h1 {
+    color: var(--primary-color);
+    font-size: 24px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex; /* ترتيب عناصر القائمة أفقياً بـ Flexbox */
+    gap: 25px;     /* مسافة بين الروابط */
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--dark-color);
+    font-weight: bold;
+    font-size: 16px;
+    padding: 8px 12px;
+    transition: all var(--transition-speed); /* لمسة إبداع: حركة ناعمة */
+}
+
+/* تأثير الـ Hover والصفحة النشطة (لمسة إبداع - الشرط 7) */
+nav ul li a:hover, 
+nav ul li a.active {
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--primary-color);
+}
+
+/* ==========================================
+   3. محتوى الصفحة الرئيسية والأنيميشن (الشرط 7)
+   ========================================== */
+main {
+    padding: 40px 5%;
+    min-height: 75vh;
+}
+
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, var(--accent-color), #ffe380);
+    border-radius: 20px;
+    margin-bottom: 40px;
+    
+    /* أنيميشن دخول ناعم عند فتح الصفحة */
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: #c0392b;
+}
+
+/* ==========================================
+   4. أزرار التحكم وشبكة المنتجات (CSS Grid - الشرط 3)
+   ========================================== */
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+/* تفعيل الـ CSS Grid لعرض المنتجات */
+.products-grid {
+    display: grid;
+    /* توزيع تلقائي مرن للبطاقات بحيث لا يقل عرض البطاقة عن 280 بكسل */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* بطاقة المنتج وتأثيراتها البصرية (الشرط 7) */
+.product-card {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+/* تأثير احترافي وقوي عند مرور الماوس فوق المنتج */
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* جعل الصورة متناسقة بدون تشويه */
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.product-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.price {
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+/* الأزرار العامة */
+.btn {
+    display: inline-block;
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 10px 25px;
+    text-decoration: none;
+    border-radius: 25px;
+    border: none;
+    font-weight: bold;
+
+    font-size: 15px;
+    cursor: pointer;
+    transition: background var(--transition-speed);
+}
+
+.btn:hover {
+    background-color: #3cb3ab; /* تغميق اللون قليلاً عند الـ Hover */
+}
+
+/* ==========================================
+   5. تنسيق نموذج الاتصال (Form)
+   ========================================== */
+.form-container {
+    max-width: 550px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--dark-color);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.form-group input, 
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color var(--transition-speed);
+}
+
+/* تغيير لون الإطار عند الكتابة بالداخل */
+.form-group input:focus, 
+.form-group textarea:focus {
+    border-color: var(--secondary-color);
+}
+
+.send-btn {
+    width: 100%;
+    background-color: var(--primary-color);
+    padding: 12px;
+}
+
+.send-btn:hover {
+    background-color: #e65b5b;
+}
+
+/* ==========================================
+   6. التذييل (Footer)
+   ========================================== */
+footer {
+    background-color: var(--dark-color);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+}
+
+/* ==========================================
+   7. التصميم المتجاوب للموبايل (الشرط 4: 768px أو أقل)
+   ========================================== */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column; /* تحويل الهيدر لترتيب عمودي للموبايل */
+        gap: 15px;
+        padding: 15px 2%;
+    }
+
+    nav ul {
+        flex-direction: column; /* الروابط تصبح تحت بعضها بشكل مريح للضغط */
+        align-items: center;
+        gap: 12px;
+    }
+
+    .hero h2 {
+        font-size: 22px;
+    }
+
+    /* الـ Grid يصبح عمود واحد فقط على شاشات الهواتف */
+    .products-grid {
+        grid-template-columns: 1fr; 
+    }
+    
+    .form-container {
+        padding: 20px;
+    }
+}
+/* ==========================================
+   1. التنسيقات العامة للموقع
+   ========================================== */
+body {
+    font-size: 15px;
+    cursor: pointer;
+    transition: background var(--transition-speed);
+}
+
+.btn:hover {
+    background-color: #3cb3ab; /* تغميق اللون قليلاً عند الـ Hover */
+}
+
+/* ==========================================
+   2. تنسيق نموذج الاتصال (Form)
+   ========================================== */
+.form-container {
+    max-width: 550px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--dark-color);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}

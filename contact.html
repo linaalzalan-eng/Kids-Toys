@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تواصل معنا | فرفوشة</title>
+<meta name="description" content="تواصل مع فريق فرفوشة لأي استفسار عن الطلبات أو الألعاب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="index.html" class="logo">
+      <svg class="logo-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="36" r="20" fill="#FF6F91"/>
+        <circle cx="16" cy="16" r="9" fill="#FFD23F"/>
+        <circle cx="48" cy="16" r="9" fill="#FFD23F"/>
+        <circle cx="16" cy="16" r="4" fill="#F2B705"/>
+        <circle cx="48" cy="16" r="4" fill="#F2B705"/>
+        <circle cx="25" cy="33" r="3.2" fill="#2E2157"/>
+        <circle cx="39" cy="33" r="3.2" fill="#2E2157"/>
+        <path d="M24 43c3 3 13 3 16 0" stroke="#2E2157" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      فر<span>فوشة</span>
+    </a>
+    <nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="products.html">منتجاتنا</a></li>
+        <li><a href="contact.html" class="active">تواصل معنا</a></li>
+        <li><a href="contact.html" class="nav-cta">اطلب الآن</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>نحب نسمع منكم 💌</h1>
+      <p>عندك سؤال عن طلب، اقتراح لعبة جديدة، أو بس حابب تسلم؟ راسلونا وبنرد بأسرع وقت.</p>
+      <div class="crumb"><a href="index.html">الرئيسية</a><span class="sep">/</span><span class="current">تواصل معنا</span></div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="contact-wrap">
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-row">
+          <label for="fullName">الاسم الكامل <span class="required-mark">*</span></label>
+          <input type="text" id="fullName" name="fullName" placeholder="اسمك الكامل" required minlength="2">
+        </div>
+
+        <div class="form-two">
+          <div class="form-row">
+            <label for="email">البريد الإلكتروني <span class="required-mark">*</span></label>
+            <input type="email" id="email" name="email" placeholder="example@email.com" required>
+          </div>
+          <div class="form-row">
+            <label for="phone">رقم الجوال</label>
+            <input type="tel" id="phone" name="phone" placeholder="05XXXXXXXX">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="subject">موضوع الرسالة <span class="required-mark">*</span></label>
+          <select id="subject" name="subject" required>
+            <option value="" disabled selected>اختر الموضوع</option>
+            <option value="order">استفسار عن طلب</option>
+            <option value="product">اقتراح لعبة</option>
+            <option value="support">دعم فني</option>
+            <option value="other">أخرى</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="message">رسالتك <span class="required-mark">*</span></label>
+          <textarea id="message" name="message" placeholder="اكتب رسالتك هنا..." required minlength="10"></textarea>
+        </div>
+        <p class="form-note">الحقول المميزة بـ * مطلوبة قبل الإرسال.</p>
+
+        <button type="submit" class="btn btn-primary submit-btn">إرسال الرسالة 🚀</button>
+      </form>
+
+      <aside>
+        <div class="info-card">
+          <h3>معلومات التواصل</h3>
+          <ul class="info-list">
+            <li><svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5-7-11a7 7 0 1114 0c0 6-7 11-7 11z" fill="#FFD23F"/><circle cx="12" cy="10" r="2.6" fill="#2E2157"/></svg> فلسطين</li>
+            <li><svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.9c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z" fill="#FFD23F"/></svg> 966 5X XXX XXXX+</li>
+            <li><svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M3 6h18v12H3z" stroke="#FFD23F" stroke-width="1.6"/><path d="M3 7l9 6 9-6" stroke="#FFD23F" stroke-width="1.6"/></svg> hello@farfousha.shop</li>
+            <li><svg class="ic" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#FFD23F" stroke-width="1.6"/><path d="M12 7v5l3 3" stroke="#FFD23F" stroke-width="1.6" stroke-linecap="round"/></svg> السبت–الخميس: 9ص – 9م</li>
+          </ul>
+        </div>
+
+        <div class="map-card">
+          <svg width="70%" viewBox="0 0 200 130" fill="none">
+            <path d="M20 100 Q60 40 100 90 T180 60" stroke="#FF6F91" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+            <circle cx="100" cy="70" r="10" fill="#FF6F91"/>
+            <path d="M100 60 v-24" stroke="#FF6F91" stroke-width="3"/>
+            <circle cx="100" cy="30" r="8" fill="#06AED5"/>
+          </svg>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">
+          <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="36" r="20" fill="#FF6F91"/><circle cx="16" cy="16" r="9" fill="#FFD23F"/><circle cx="48" cy="16" r="9" fill="#FFD23F"/></svg>
+          فرفوشة
+        </div>
+        <p>متجر ألعاب أطفال يهتم بالأمان والمتعة والتعلّم في آن واحد.</p>
+        <div class="social-row">
+          <a href="#" aria-label="انستغرام">📷</a>
+          <a href="#" aria-label="تويتر">🐦</a>
+          <a href="#" aria-label="واتساب">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul><li><a href="index.html">الرئيسية</a></li><li><a href="products.html">منتجاتنا</a></li><li><a href="contact.html">تواصل معنا</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>الفئات</h4>
+        <ul><li><a href="products.html">دباديب وعرائس</a></li><li><a href="products.html">ألعاب تعليمية</a></li><li><a href="products.html">مركبات وسيارات</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>تواصل معنا</h4>
+        <ul><li>📍 فلسطين</li><li>📞+972 xxxxxxx</li><li>✉️ hello@farfousha.shop</li></ul>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2026 فرفوشة لألعاب الأطفال. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
